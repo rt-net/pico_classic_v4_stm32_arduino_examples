@@ -16,7 +16,8 @@
 
 ADJUST g_adjust;
 
-void ADJUST::mapView(void) {
+void ADJUST::mapView(void)
+{
   Serial.printf("\x1b[2j");
   Serial.printf("\x1b[0;0H");
   Serial.printf("\n\r+");
@@ -89,7 +90,8 @@ void ADJUST::mapView(void) {
   }
 }
 
-void ADJUST::adcView(void) {
+void ADJUST::adcView(void)
+{
   motorDisable();
 
   while (1) {
@@ -105,7 +107,8 @@ void ADJUST::adcView(void) {
   }
 }
 
-void ADJUST::straightCheck(int section_check) {
+void ADJUST::straightCheck(int section_check)
+{
   motorEnable();
   delay(1000);
   g_run.accelerate(HALF_SECTION, SEARCH_SPEED);
@@ -117,7 +120,8 @@ void ADJUST::straightCheck(int section_check) {
   motorDisable();
 }
 
-void ADJUST::rotationCheck(void) {
+void ADJUST::rotationCheck(void)
+{
   motorEnable();
   delay(1000);
   for (int i = 0; i < 8; i++) {
@@ -126,7 +130,8 @@ void ADJUST::rotationCheck(void) {
   motorDisable();
 }
 
-void ADJUST::menu(void) {
+void ADJUST::menu(void)
+{
   unsigned char l_mode = 1;
   char LED3_data;
   char sw;
@@ -160,7 +165,8 @@ void ADJUST::menu(void) {
   }
 }
 
-unsigned char ADJUST::modeExec(unsigned char l_mode) {
+unsigned char ADJUST::modeExec(unsigned char l_mode)
+{
   motorDisable();
   switch (l_mode) {
     case 1:

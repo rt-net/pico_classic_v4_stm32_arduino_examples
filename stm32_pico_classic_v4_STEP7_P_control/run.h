@@ -15,10 +15,7 @@
 #ifndef SRC_RUN_H_
 #define SRC_RUN_H_
 
-typedef enum { front,
-               right,
-               left,
-               rear } t_local_direction;
+typedef enum { front, right, left, rear } t_local_direction;
 
 typedef struct
 {
@@ -40,9 +37,9 @@ typedef enum {
   MOT_BACK = 2
 } t_CW_CCW;
 
-class RUN {
+class RUN
+{
 private:
-
 public:
   volatile float accel;
   volatile float speed;
@@ -52,7 +49,6 @@ public:
   volatile float min_speed;
 
   t_control con_wall;
-
 
   RUN();
   void interrupt(void);
@@ -69,7 +65,6 @@ public:
 private:
   int step_lr_len, step_lr;
 };
-
 
 extern RUN g_run;
 

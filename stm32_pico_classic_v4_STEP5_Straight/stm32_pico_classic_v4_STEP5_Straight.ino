@@ -16,7 +16,7 @@
 #include "TMC5240.h"
 #include "run.h"
 
-HardwareTimer *Timer6 = new HardwareTimer(TIM6);
+HardwareTimer * Timer6 = new HardwareTimer(TIM6);
 SPIClass SPI_2(PB15, PB14, PB13);  //MOSI,MISO,SCLK,CS(option)
 
 #define LED0 PB10
@@ -42,7 +42,8 @@ SPIClass SPI_2(PB15, PB14, PB13);  //MOSI,MISO,SCLK,CS(option)
 
 #define MIN_SPEED 30
 
-void setup() {
+void setup()
+{
   // put your setup code here, to run once:
   pinMode(LED0, OUTPUT);
   pinMode(LED1, OUTPUT);
@@ -69,7 +70,8 @@ void setup() {
   digitalWrite(MOTOR_EN, HIGH);
 }
 
-void loop() {
+void loop()
+{
   // put your main code here, to run repeatedly:
   while (digitalRead(SW_L) & digitalRead(SW_C) & digitalRead(SW_R)) {
     continue;

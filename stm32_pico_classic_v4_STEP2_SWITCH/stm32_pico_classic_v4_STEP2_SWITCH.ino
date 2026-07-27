@@ -23,7 +23,8 @@
 
 int g_state_r, g_state_c, g_state_l;
 
-void setup() {
+void setup()
+{
   // put your setup code here, to run once:
   pinMode(LED0, OUTPUT);
   pinMode(LED1, OUTPUT);
@@ -37,7 +38,8 @@ void setup() {
   g_state_r = g_state_c = g_state_l = 0;
 }
 
-void loop() {
+void loop()
+{
   // put your main code here, to run repeatedly:
   while (digitalRead(SW_L) && digitalRead(SW_C) && digitalRead(SW_R)) {
     continue;
@@ -47,7 +49,7 @@ void loop() {
   }
   if (digitalRead(SW_C) == 0) {
     digitalWrite(LED1, (++g_state_c) & 0x01);
-    digitalWrite(LED2, (g_state_c)&0x01);
+    digitalWrite(LED2, (g_state_c) & 0x01);
   }
   if (digitalRead(SW_L) == 0) {
     digitalWrite(LED3, (++g_state_l) & 0x01);

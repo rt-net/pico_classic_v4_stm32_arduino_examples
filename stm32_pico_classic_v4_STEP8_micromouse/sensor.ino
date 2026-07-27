@@ -16,29 +16,24 @@
 
 SENSOR g_sensor;
 
-void sensorInterrupt(void) {
-  g_sensor.interrupt();
-}
+void sensorInterrupt(void) { g_sensor.interrupt(); }
 
 SENSOR::SENSOR()
 {
-	sen_r.ref = REF_SEN_R;
-	sen_l.ref = REF_SEN_L;
+  sen_r.ref = REF_SEN_R;
+  sen_l.ref = REF_SEN_L;
 
-	sen_r.th_wall = TH_SEN_R;
-	sen_l.th_wall = TH_SEN_L;
+  sen_r.th_wall = TH_SEN_R;
+  sen_l.th_wall = TH_SEN_L;
 
-	sen_fr.th_wall = TH_SEN_FR;
-	sen_fl.th_wall = TH_SEN_FL;
+  sen_fr.th_wall = TH_SEN_FR;
+  sen_fl.th_wall = TH_SEN_FL;
 
-	sen_r.th_control = CONTH_SEN_R;
-	sen_l.th_control = CONTH_SEN_L;
-
-
+  sen_r.th_control = CONTH_SEN_R;
+  sen_l.th_control = CONTH_SEN_L;
 }
 
-
-void SENSOR::interrupt(void) 
+void SENSOR::interrupt(void)
 {
   static char cnt = 0;
   static char bled_cnt = 0;
@@ -103,7 +98,7 @@ void SENSOR::interrupt(void)
       } else {
         bledSet(2);
       }
-      if(battery_value < BATT_MIN){
+      if (battery_value < BATT_MIN) {
         buzzerEnable(400);
         ledSet(0);
       }

@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-HardwareTimer *Timer7 = new HardwareTimer(TIM7);
+HardwareTimer * Timer7 = new HardwareTimer(TIM7);
 
 #define SLED_FR PC14
 #define SLED_FL PC15
@@ -31,7 +31,8 @@ volatile short g_sensor_value_r;
 volatile short g_sensor_value_l;
 volatile short g_battery_value;
 
-void sensorInterrupt(void) {
+void sensorInterrupt(void)
+{
   static char cnt = 0;
   switch (cnt) {
     case 0:
@@ -63,7 +64,8 @@ void sensorInterrupt(void) {
   if (cnt >= 4) cnt = 0;
 }
 
-void setup() {
+void setup()
+{
   // put your setup code here, to run once:
   //Sensor 発光off
   pinMode(SLED_FR, OUTPUT);
@@ -84,7 +86,8 @@ void setup() {
   Timer7->resume();  //Timter Start
 }
 
-void loop() {
+void loop()
+{
   // put your main code here, to run repeatedly:
 
   Serial.printf("r_sen  is %d\n\r", g_sensor_value_r);
