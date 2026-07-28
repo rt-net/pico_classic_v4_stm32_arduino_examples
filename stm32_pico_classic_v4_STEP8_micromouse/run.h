@@ -12,7 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-
 #ifndef SRC_RUN_H_
 #define SRC_RUN_H_
 
@@ -36,9 +35,9 @@ typedef enum {
   MOT_BACK = 2
 } t_CW_CCW;
 
-class RUN {
+class RUN
+{
 private:
-
 public:
   volatile float accel;
   volatile float speed;
@@ -66,7 +65,6 @@ private:
   void stay(float l_speed);
   void stop(void);
 };
-
 
 extern RUN g_run;
 

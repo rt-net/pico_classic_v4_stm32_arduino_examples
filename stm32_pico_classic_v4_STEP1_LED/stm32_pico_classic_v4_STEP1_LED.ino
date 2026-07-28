@@ -16,7 +16,8 @@
 #define LED2 PA6
 #define LED3 PA4
 
-void setup() {
+void setup()
+{
   // put your setup code here, to run once:
   pinMode(LED0, OUTPUT);
   pinMode(LED1, OUTPUT);
@@ -24,7 +25,8 @@ void setup() {
   pinMode(LED3, OUTPUT);
 }
 
-void loop() {
+void loop()
+{
   // put your main code here, to run repeatedly:
   digitalWrite(LED0, HIGH);
   digitalWrite(LED1, HIGH);

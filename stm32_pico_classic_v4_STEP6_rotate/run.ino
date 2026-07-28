@@ -16,17 +16,17 @@
 
 RUN g_run;
 
-RUN::RUN() {
+RUN::RUN()
+{
   speed = 0.0;
   accel = 0.0;
 }
 
 //割り込み
-void controlInterrupt(void) {
-  g_run.interrupt();
-}
+void controlInterrupt(void) { g_run.interrupt(); }
 
-void RUN::interrupt(void) {  //割り込み内からコール
+void RUN::interrupt(void)
+{  //割り込み内からコール
 
   speed += accel;
 
@@ -38,29 +38,30 @@ void RUN::interrupt(void) {  //割り込み内からコール
   }
 }
 
-void RUN::dirSet(t_CW_CCW dir_left, t_CW_CCW dir_right) {
+void RUN::dirSet(t_CW_CCW dir_left, t_CW_CCW dir_right)
+{
   g_tmc5240.write(TMC5240_RAMPMODE, dir_left, dir_right);
 }
 
-void RUN::counterClear(void) {
-  g_tmc5240.write(TMC5240_XACTUAL, 0, 0);
+void RUN::counterClear(void) { g_tmc5240.write(TMC5240_XACTUAL, 0, 0); }
+
+void RUN::speedSet(float l_speed, float r_speed)
+{
+  g_tmc5240.write(
+    TMC5240_VMAX, (unsigned int)(l_speed / TMC5240_VELOCITY),
+    (unsigned int)(r_speed / TMC5240_VELOCITY));
 }
 
-void RUN::speedSet(float l_speed, float r_speed) {
-  g_tmc5240.write(TMC5240_VMAX, (unsigned int)(l_speed / TMC5240_VELOCITY), (unsigned int)(r_speed / TMC5240_VELOCITY));
-}
-
-void RUN::stepGet(void) {
+void RUN::stepGet(void)
+{
   step_lr = g_tmc5240.readXactual();
   step_lr_len = (int)((float)step_lr / 2.0 * PULSE);
 }
 
-void RUN::stop(void) {
-  g_tmc5240.write(TMC5240_VMAX, 0, 0);
-}
+void RUN::stop(void) { g_tmc5240.write(TMC5240_VMAX, 0, 0); }
 
-
-void RUN::accelerate(int len, int finish_speed) {
+void RUN::accelerate(int len, int finish_speed)
+{
   int obj_step;
 
   accel = 1.5;
@@ -79,7 +80,8 @@ void RUN::accelerate(int len, int finish_speed) {
   }
 }
 
-void RUN::oneStep(int len, int init_speed) {
+void RUN::oneStep(int len, int init_speed)
+{
   int obj_step;
 
   accel = 0.0;
@@ -99,7 +101,8 @@ void RUN::oneStep(int len, int init_speed) {
   }
 }
 
-void RUN::decelerate(int len, int init_speed) {
+void RUN::decelerate(int len, int init_speed)
+{
   int obj_step;
 
   accel = 1.5;
@@ -113,7 +116,9 @@ void RUN::decelerate(int len, int init_speed) {
   while (1) {
     stepGet();
     speedSet(speed, speed);
-    if ((int)(len - step_lr_len) < (int)(((speed * speed) - (MIN_SPEED * MIN_SPEED)) / (2.0 * 1000.0 * accel))) {
+    if (
+      (int)(len - step_lr_len) <
+      (int)(((speed * speed) - (MIN_SPEED * MIN_SPEED)) / (2.0 * 1000.0 * accel))) {
       break;
     }
   }
@@ -132,8 +137,8 @@ void RUN::decelerate(int len, int init_speed) {
   stop();
 }
 
-
-void RUN::rotate(t_local_direction dir, int times) {
+void RUN::rotate(t_local_direction dir, int times)
+{
   int obj_step;
 
   accel = 1.5;
@@ -158,7 +163,9 @@ void RUN::rotate(t_local_direction dir, int times) {
   while (1) {
     stepGet();
     speedSet(speed, speed);
-    if ((int)((obj_step / 2.0 * PULSE) - step_lr_len) < (int)(((speed * speed) - (MIN_SPEED * MIN_SPEED)) / (2.0 * 1000.0 * accel))) {
+    if (
+      (int)((obj_step / 2.0 * PULSE) - step_lr_len) <
+      (int)(((speed * speed) - (MIN_SPEED * MIN_SPEED)) / (2.0 * 1000.0 * accel))) {
       break;
     }
   }

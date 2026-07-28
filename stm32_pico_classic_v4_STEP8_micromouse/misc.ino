@@ -12,12 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-
 #include "misc.h"
 
 MISC g_misc;
 
-short MISC::buttonInc(short data, short limit, short limit_data) {
+short MISC::buttonInc(short data, short limit, short limit_data)
+{
   data++;
   if (data > limit) {
     data = limit_data;
@@ -27,7 +27,8 @@ short MISC::buttonInc(short data, short limit, short limit_data) {
   buzzerDisable();
   return data;
 }
-short MISC::buttonDec(short data, short limit, short limit_data) {
+short MISC::buttonDec(short data, short limit, short limit_data)
+{
   data--;
   if (data < limit) {
     data = limit_data;
@@ -38,7 +39,8 @@ short MISC::buttonDec(short data, short limit, short limit_data) {
   return data;
 }
 
-void MISC::buttonOk(void) {
+void MISC::buttonOk(void)
+{
   buzzerEnable(DEC_FREQ);
   delay(80);
   buzzerEnable(INC_FREQ);
@@ -75,8 +77,8 @@ void MISC::goalAppeal(void)  //ゴールしたことをアピールする
   motorEnable();
 }
 
-
-void MISC::modeExec(int mode) {
+void MISC::modeExec(int mode)
+{
   motorEnable();
   delay(1000);
 

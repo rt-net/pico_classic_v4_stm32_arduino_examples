@@ -16,7 +16,8 @@
 
 TMC5240 g_tmc5240;
 
-unsigned int TMC5240::readXactual(void) {
+unsigned int TMC5240::readXactual(void)
+{
   unsigned char spi_write_read_data[10];
 
   unsigned int data_r, data_l;
@@ -45,7 +46,9 @@ unsigned int TMC5240::readXactual(void) {
   digitalWrite(SPI_CS_L, HIGH);
   SPI_2.endTransaction();
 
-  data_l = ((unsigned int)spi_write_read_data[1] << 24) | ((unsigned int)spi_write_read_data[2] << 16) | ((unsigned int)spi_write_read_data[3] << 8) | ((unsigned int)spi_write_read_data[4]);
+  data_l = ((unsigned int)spi_write_read_data[1] << 24) |
+           ((unsigned int)spi_write_read_data[2] << 16) |
+           ((unsigned int)spi_write_read_data[3] << 8) | ((unsigned int)spi_write_read_data[4]);
 
   for (int i = 0; i < 0xff; i++) {
     asm("nop \n");
@@ -75,13 +78,15 @@ unsigned int TMC5240::readXactual(void) {
   digitalWrite(SPI_CS_R, HIGH);
   SPI_2.endTransaction();
 
-  data_r = ((unsigned int)spi_write_read_data[1] << 24) | ((unsigned int)spi_write_read_data[2] << 16) | ((unsigned int)spi_write_read_data[3] << 8) | ((unsigned int)spi_write_read_data[4]);
+  data_r = ((unsigned int)spi_write_read_data[1] << 24) |
+           ((unsigned int)spi_write_read_data[2] << 16) |
+           ((unsigned int)spi_write_read_data[3] << 8) | ((unsigned int)spi_write_read_data[4]);
 
   return (unsigned int)(abs((int)data_r) + abs((int)data_l));
 }
 
-void TMC5240::write(unsigned char add, unsigned int data_l, unsigned int data_r) {
-
+void TMC5240::write(unsigned char add, unsigned int data_l, unsigned int data_r)
+{
   unsigned char spi_write_data[10];
 
   spi_write_data[0] = add | TMC5240_WRITE;
@@ -109,7 +114,8 @@ void TMC5240::write(unsigned char add, unsigned int data_l, unsigned int data_r)
   SPI_2.endTransaction();
 }
 
-void TMC5240::init(void) {
+void TMC5240::init(void)
+{
   SPI_2.begin();
 
   pinMode(SPI_CS_L, OUTPUT);  //left
@@ -119,14 +125,18 @@ void TMC5240::init(void) {
   digitalWrite(SPI_CS_R, HIGH);
   digitalWrite(SPI_CS_J, HIGH);
 
-  g_tmc5240.write(TMC5240_DRV_CONF, 0x00000031, 0x00000031);    //Current Range 2A 800V/us
-  g_tmc5240.write(TMC5240_IHOLD_IRUN, 0x01041C03, 0x01041C03);  //IHOLDDELAY=4 IRUN=28/32 IHOLD=3/32 2A設定時ピーク1.5A、実効値1.06A
-  g_tmc5240.write(TMC5240_CHOPCONG, 0x04000001, 0x04000001);    //MRES=0 1/16step TOFFTime=1 1以上でないとモータが動作しない
-  g_tmc5240.write(TMC5240_PWMCONF, 0xC40E001D, 0xC40E001D);     //PWM 48.8kHz
-  g_tmc5240.write(TMC5240_RAMPMODE, 0x00000001, 0x00000001);    //velocity mode(positive)
-  g_tmc5240.write(TMC5240_GCONF, 0x00000000, 0x00000010);       //右のみシャフトインバース
-  g_tmc5240.write(TMC5240_AMAX, 0x3ffff, 0x3ffff);              //加速度max 17..0 18bit
-  g_tmc5240.write(TMC5240_XACTUAL, 0, 0);                       //初期化
-  g_tmc5240.write(TMC5240_VSTART, 810, 810);                    //16microstep min_speed=30の時の値
+  g_tmc5240.write(TMC5240_DRV_CONF, 0x00000031, 0x00000031);  //Current Range 2A 800V/us
+  g_tmc5240.write(
+    TMC5240_IHOLD_IRUN, 0x01041C03,
+    0x01041C03);  //IHOLDDELAY=4 IRUN=28/32 IHOLD=3/32 2A設定時ピーク1.5A、実効値1.06A
+  g_tmc5240.write(
+    TMC5240_CHOPCONG, 0x04000001,
+    0x04000001);  //MRES=0 1/16step TOFFTime=1 1以上でないとモータが動作しない
+  g_tmc5240.write(TMC5240_PWMCONF, 0xC40E001D, 0xC40E001D);   //PWM 48.8kHz
+  g_tmc5240.write(TMC5240_RAMPMODE, 0x00000001, 0x00000001);  //velocity mode(positive)
+  g_tmc5240.write(TMC5240_GCONF, 0x00000000, 0x00000010);     //右のみシャフトインバース
+  g_tmc5240.write(TMC5240_AMAX, 0x3ffff, 0x3ffff);            //加速度max 17..0 18bit
+  g_tmc5240.write(TMC5240_XACTUAL, 0, 0);                     //初期化
+  g_tmc5240.write(TMC5240_VSTART, 810, 810);                  //16microstep min_speed=30の時の値
   g_tmc5240.write(TMC5240_VMAX, 0, 0);
 }

@@ -20,15 +20,14 @@ typedef enum {
   MOT_BACK = 2
 } t_CW_CCW;
 
-class RUN {
+class RUN
+{
 private:
-
 public:
   volatile float accel;
   volatile float speed;
   volatile float max_speed;
   volatile float min_speed;
-
 
   RUN();
   void interrupt(void);
@@ -44,7 +43,6 @@ public:
 private:
   int step_lr_len, step_lr;
 };
-
 
 extern RUN g_run;
 

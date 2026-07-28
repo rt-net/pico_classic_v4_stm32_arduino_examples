@@ -32,7 +32,8 @@
 
 char g_mode;
 
-void ledSet(char data) {
+void ledSet(char data)
+{
   if (data & 0x01) {
     digitalWrite(LED0, HIGH);
   } else {
@@ -55,7 +56,8 @@ void ledSet(char data) {
   }
 }
 
-void modeExec(char mode) {
+void modeExec(char mode)
+{
   switch (mode) {
     case 1:
       analogWriteFrequency(FREQ_C);
@@ -81,7 +83,8 @@ void modeExec(char mode) {
   }
 }
 
-void setup() {
+void setup()
+{
   // put your setup code here, to run once:
   pinMode(LED0, OUTPUT);
   pinMode(LED1, OUTPUT);
@@ -96,7 +99,8 @@ void setup() {
   ledSet(g_mode);
 }
 
-void loop() {
+void loop()
+{
   // put your main code here, to run repeatedly:
   while (digitalRead(SW_L) & digitalRead(SW_C) & digitalRead(SW_R)) {
     continue;

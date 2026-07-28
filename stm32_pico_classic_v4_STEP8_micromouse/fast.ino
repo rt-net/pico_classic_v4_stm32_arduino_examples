@@ -16,7 +16,8 @@
 
 FAST g_fast;
 
-void FAST::run(char gx, char gy) {
+void FAST::run(char gx, char gy)
+{
   t_global_direction glob_nextdir;
   int straight_count = 0;
 

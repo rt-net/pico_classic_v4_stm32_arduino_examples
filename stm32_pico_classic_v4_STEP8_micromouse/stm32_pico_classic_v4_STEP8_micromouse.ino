@@ -12,24 +12,26 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include <SPI.h>
+
+#include "Flash.h"
+#include "TMC5240.h"
 #include "adjust.h"
 #include "device.h"
 #include "fast.h"
-#include "Flash.h"
 #include "map_manager.h"
 #include "misc.h"
 #include "parameter.h"
 #include "run.h"
 #include "search.h"
 #include "sensor.h"
-#include <SPI.h>
-#include "TMC5240.h"
 
-HardwareTimer *Timer6 = new HardwareTimer(TIM6);  //control
-HardwareTimer *Timer7 = new HardwareTimer(TIM7);  //sensor
-SPIClass SPI_2(PB15, PB14, PB13);                 //MOSI,MISO,SCLK,CS(option)
+HardwareTimer * Timer6 = new HardwareTimer(TIM6);  //control
+HardwareTimer * Timer7 = new HardwareTimer(TIM7);  //sensor
+SPIClass SPI_2(PB15, PB14, PB13);                  //MOSI,MISO,SCLK,CS(option)
 
-void setup() {
+void setup()
+{
   // put your setup code here, to run once:
   deviceInit();
   g_tmc5240.init();
@@ -44,7 +46,8 @@ void setup() {
   g_misc.mode_select = 1;
 }
 
-void loop() {
+void loop()
+{
   // put your main code here, to run repeatedly:
   ledSet(g_misc.mode_select);
   switch (switchGet()) {

@@ -16,7 +16,8 @@
 
 SEARCH g_search;
 
-void SEARCH::lefthand(void) {
+void SEARCH::lefthand(void)
+{
   g_run.accelerate(HALF_SECTION, SEARCH_SPEED);
 
   while (1) {
@@ -38,7 +39,8 @@ void SEARCH::lefthand(void) {
   }
 }
 
-void SEARCH::adachi(char gx, char gy) {
+void SEARCH::adachi(char gx, char gy)
+{
   t_global_direction glob_nextdir;
   t_local_direction temp_next_dir;
 

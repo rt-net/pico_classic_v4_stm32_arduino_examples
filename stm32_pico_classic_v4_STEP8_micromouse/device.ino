@@ -12,21 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-void controlInterruptStart(void) {
-  Timer6->resume();
-}
-void controlInterruptStop(void) {
-  Timer6->pause();
-}
+void controlInterruptStart(void) { Timer6->resume(); }
+void controlInterruptStop(void) { Timer6->pause(); }
 
-void sensorInterruptStart(void) {
-  Timer7->resume();
-}
-void sensorInterruptStop(void) {
-  Timer7->pause();
-}
+void sensorInterruptStart(void) { Timer7->resume(); }
+void sensorInterruptStop(void) { Timer7->pause(); }
 
-void deviceInit(void) {
+void deviceInit(void)
+{
   pinMode(LED0, OUTPUT);
   pinMode(LED1, OUTPUT);
   pinMode(LED2, OUTPUT);
@@ -67,14 +60,16 @@ void deviceInit(void) {
 }
 
 //LED
-void ledSet(unsigned char data) {
+void ledSet(unsigned char data)
+{
   digitalWrite(LED0, data & 0x01);
   digitalWrite(LED1, (data >> 1) & 0x01);
   digitalWrite(LED2, (data >> 2) & 0x01);
   digitalWrite(LED3, (data >> 3) & 0x01);
 }
 
-void bledSet(char data) {
+void bledSet(char data)
+{
   if (data & 0x01) {
     digitalWrite(BLED0, HIGH);
   } else {
@@ -88,25 +83,27 @@ void bledSet(char data) {
 }
 
 //Buzzer
-void buzzerEnable(short f) {
+void buzzerEnable(short f)
+{
   analogWriteFrequency(f);
   analogWrite(BUZZER, 127);
 }
 
-void buzzerDisable(void) {
-  analogWrite(BUZZER, 255);
-}
+void buzzerDisable(void) { analogWrite(BUZZER, 255); }
 
 //motor
-void motorEnable(void) {
+void motorEnable(void)
+{
   digitalWrite(MOTOR_EN, LOW);  //Power ON
 }
-void motorDisable(void) {
+void motorDisable(void)
+{
   digitalWrite(MOTOR_EN, HIGH);  //Power OFF
 }
 
 //SWITCH
-unsigned char switchGet(void) {
+unsigned char switchGet(void)
+{
   unsigned char ret = 0;
   if (digitalRead(SW_R) == LOW) {
     do {
@@ -130,36 +127,41 @@ unsigned char switchGet(void) {
 }
 
 //sensor
-unsigned short sensorGetR(void) {
+unsigned short sensorGetR(void)
+{
   digitalWrite(SLED_R, HIGH);
   unsigned short tmp = RTanalogRead(AD_RIGHT_S);
   digitalWrite(SLED_R, LOW);
   return tmp;
 }
-unsigned short sensorGetL(void) {
+unsigned short sensorGetL(void)
+{
   digitalWrite(SLED_L, HIGH);
   unsigned short tmp = RTanalogRead(AD_LEFT_S);
   digitalWrite(SLED_L, LOW);
   return tmp;
 }
-unsigned short sensorGetFL(void) {
+unsigned short sensorGetFL(void)
+{
   digitalWrite(SLED_FL, HIGH);  //LED点灯
   unsigned short tmp = RTanalogRead(AD_LEFT_F);
   digitalWrite(SLED_FL, LOW);  //LED消灯
   return tmp;
 }
-unsigned short sensorGetFR(void) {
+unsigned short sensorGetFR(void)
+{
   digitalWrite(SLED_FR, HIGH);
   unsigned short tmp = RTanalogRead(AD_RIGHT_F);
   digitalWrite(SLED_FR, LOW);
   return tmp;
 }
-short batteryVoltGet(void) {
+short batteryVoltGet(void)
+{
   return (float)RTanalogRead(AD_VDD) / 4095.0 * 3300.0 / 10.0 * (10.0 + 51.0);
 }
 
-
-uint16_t RTanalogRead(uint32_t ulPin) {
+uint16_t RTanalogRead(uint32_t ulPin)
+{
   ADC_HandleTypeDef AdcHandle = {};
   ADC_ChannelConfTypeDef AdcChannelConf = {};
   __IO uint16_t uhADCxConvertedValue = 0;

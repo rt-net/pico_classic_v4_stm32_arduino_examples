@@ -15,25 +15,21 @@
 #ifndef SRC_RUN_H_
 #define SRC_RUN_H_
 
-typedef enum { front,
-               right,
-               left,
-               rear } t_local_direction;
+typedef enum { front, right, left, rear } t_local_direction;
 
 typedef enum {
   MOT_FORWARD = 1,  //TMC5240の方向に合わせた数字
   MOT_BACK = 2
 } t_CW_CCW;
 
-class RUN {
+class RUN
+{
 private:
-
 public:
   volatile float accel;
   volatile float speed;
   volatile float max_speed;
   volatile float min_speed;
-
 
   RUN();
   void interrupt(void);
@@ -50,7 +46,6 @@ public:
 private:
   int step_lr_len, step_lr;
 };
-
 
 extern RUN g_run;
 
