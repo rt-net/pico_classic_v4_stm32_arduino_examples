@@ -24,7 +24,7 @@ jobs:
           enable-deltas-report: true
           sketches-report-path: ${{ env.SKETCHES_REPORTS_PATH }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          fqbn: STMicroelectronics:stm32:GenG4
+          fqbn: STMicroelectronics:stm32:GenG4:pnum=GENERIC_G474RETX
           platforms: | # STM32公式のpackage indexを使用する
             - name: STMicroelectronics:stm32
               source-url: https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json
